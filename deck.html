@@ -387,6 +387,110 @@
     #s2 .redeem-table { margin-top: 1rem; }
     #s2 .redeem-table th, #s2 .redeem-table td { padding: 0.45rem 1rem; }
     #s2 .foot-note { margin-top: 1rem; }
+    /* ===== Recorrido del huésped (slide nueva) : inicio del bloque CSS ===== */
+    .journey {
+      display: grid; grid-template-columns: 12.5rem repeat(6, minmax(0, 1fr));
+      gap: 0.5rem 0.45rem; margin-top: 1.6rem; align-items: stretch;
+    }
+    .journey > * { grid-row: var(--r); grid-column: var(--c); }
+    .jcorner {
+      align-self: end; padding-bottom: 0.7rem;
+      font-family: "Lexend", sans-serif; font-size: 0.62rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--fg-3); font-weight: 500;
+    }
+    .jstage { position: relative; padding: 0 0.3rem 0.45rem 0; }
+    .jstage::before {
+      content: ""; position: absolute; top: 0.85rem; left: 0; right: -0.45rem;
+      height: 2px; background: var(--aq-blue-light);
+    }
+    .jstage.last::before { right: 0; }
+    .jstage .num {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      width: 1.75rem; height: 1.75rem; border-radius: 50%;
+      background: var(--aq-white); border: 2px solid var(--aq-blue); color: var(--aq-blue-deep);
+      font-family: "Lexend", sans-serif; font-weight: 600; font-size: 0.78rem;
+    }
+    .jstage .st {
+      font-family: "Lexend", sans-serif; font-weight: 500; font-size: 0.98rem;
+      color: var(--aq-purple-deep); margin-top: 0.5rem; line-height: 1.2;
+    }
+    .jstage .sd { font-size: 0.74rem; color: var(--fg-2); line-height: 1.35; margin-top: 0.15rem; }
+
+    .jkey {
+      margin: -0.2rem -0.45rem -0.2rem -0.6rem; border-radius: 14px;
+      background: var(--aq-white); border: 1px solid var(--aq-pink-light);
+      border-left: 3px solid var(--aq-pink); box-shadow: var(--shadow-sm);
+    }
+    .jkeytag {
+      display: inline-block; vertical-align: middle; margin-left: 0.3rem;
+      font-family: "Lexend", sans-serif; font-size: 0.54rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; border-radius: 999px;
+      padding: 0.1rem 0.5rem; background: var(--aq-pink-light); color: var(--aq-pink);
+    }
+    .jkeylead { font-weight: 600; color: var(--aq-purple-deep); }
+    .jdim { opacity: 0.55; }
+    .jbar.jdim { box-shadow: none; }
+    .jtrack { border-radius: 12px; background: var(--aq-bg-alt); opacity: 0.6; }
+    .slide:nth-of-type(odd) .jtrack { background: #E9EBF1; }
+    .jlabel { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.4rem 0.35rem 0; }
+    .jlabel .jtxt { display: flex; flex-direction: column; min-width: 0; }
+    .jicon { flex: 0 0 auto; width: 2rem; height: 2rem; display: block; }
+    .jicon.tile { background: #0672e3; border-radius: 0.5rem; padding: 0.3rem; }
+    .jicon.tile.full { padding: 0; }
+    .jlabel .ln { font-family: "Lexend", sans-serif; font-weight: 500; font-size: 1rem; color: var(--aq-purple-deep); line-height: 1.2; }
+    .jlabel .lp {
+      font-family: "Lexend", sans-serif; font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg-3); font-weight: 500; margin-top: 0.15rem;
+    }
+    .jtoday {
+      display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; margin-top: 0.3rem;
+      font-family: "Lexend", sans-serif; font-size: 0.56rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; border-radius: 999px;
+      padding: 0.14rem 0.6rem; border: 1px solid var(--aq-blue);
+      background: var(--aq-blue-bg-soft); color: var(--aq-blue-deep);
+    }
+    .jtoday .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aq-pink); }
+    .jtoday.part { border-style: dashed; }
+
+    .jbar {
+      position: relative; display: flex; align-items: center;
+      border-radius: 12px; padding: 0.5rem 0.9rem;
+      background: var(--aq-blue-light); color: var(--aq-blue-deep);
+      font-size: 0.84rem; line-height: 1.4; box-shadow: var(--shadow-sm);
+    }
+    .jbar strong { font-family: "Lexend", sans-serif; font-weight: 500; }
+    .jbar.sales { background: var(--aq-violet-light); color: var(--aq-purple); }
+    .jbar.data {
+      background: var(--aq-white); border: 1px dashed var(--aq-blue);
+      color: var(--aq-purple-deep); box-shadow: none; justify-content: center; text-align: center;
+    }
+    .jbar.loyalty {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem;
+      padding: 0; background: var(--aq-grad-deep); color: var(--on-dark-1);
+      box-shadow: var(--shadow-md); border-left: 3px solid var(--aq-pink); align-items: stretch;
+    }
+    .jbar.loyalty span {
+      padding: 0.6rem 0.5rem 0.6rem 0.8rem; font-size: 0.8rem; line-height: 1.35;
+      border-left: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center;
+    }
+    .jbar.loyalty span:first-child { border-left: none; }
+    .journey + .punchline { margin-top: 1.1rem; max-width: none; padding: 0.95rem 1.4rem; font-size: clamp(0.95rem, 1.3vw, 1.08rem); }
+    #s-journey { padding-top: 4vh; padding-bottom: 6.5vh; }
+    #s-journey .eyebrow { margin-bottom: 0.8rem; }
+    #s-journey h2 { margin-bottom: 0.6rem; }
+    #s-journey .journey { margin-top: 1rem; gap: 0.55rem 0.45rem; }
+
+    @media (max-width: 900px) {
+      .journey { grid-template-columns: 12.5rem repeat(6, 10.5rem); overflow-x: auto; padding-bottom: 0.5rem; }
+    }
+    @media print {
+      .journey { margin-top: 1rem; gap: 0.4rem 0.35rem; }
+      .jbar { padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+      .jbar.loyalty span { padding: 0.55rem 0.4rem 0.55rem 0.6rem; font-size: 0.74rem; }
+      .journey + .punchline { margin-top: 1rem; }
+    }
+    #s-journey { background: var(--aq-bg); }
+    /* ===== Recorrido del huésped : fin del bloque CSS ===== */
   </style>
 </head>
 <body>
@@ -402,7 +506,55 @@
     <p class="credit">Aquiva · The AI-native partner for growth companies</p>
   </section>
 
-  <!-- 2 · El punto de partida -->
+  <!-- ===== Recorrido del huésped (slide nueva) : inicio ===== -->
+  <section id="s-journey" class="slide">
+    <p class="eyebrow">El recorrido del huésped</p>
+    <h2>Una plataforma para <em>todo el recorrido</em></h2>
+    <p class="lead" style="max-width:none;">Salesforce cubre cada etapa. <strong class="jkeylead">Para Estelar, las áreas clave son marketing, lealtad y datos.</strong></p>
+
+    <div class="journey">
+      <div class="jcorner" style="--r:1; --c:1;">El huésped</div>
+      <div class="jstage" style="--r:1; --c:2;"><span class="num">1</span><div class="st">Descubrir</div><div class="sd">Busca destino y compara hoteles</div></div>
+      <div class="jstage" style="--r:1; --c:3;"><span class="num">2</span><div class="st">Reservar</div><div class="sd">Web, call center, OTA o convenio</div></div>
+      <div class="jstage" style="--r:1; --c:4;"><span class="num">3</span><div class="st">Antes de llegar</div><div class="sd">Confirma y prepara su viaje</div></div>
+      <div class="jstage" style="--r:1; --c:5;"><span class="num">4</span><div class="st">Estadía</div><div class="sd">Check-in, habitación, restaurantes y spa</div></div>
+      <div class="jstage" style="--r:1; --c:6;"><span class="num">5</span><div class="st">Salida</div><div class="sd">Check-out y cuenta final</div></div>
+      <div class="jstage last" style="--r:1; --c:7;"><span class="num">6</span><div class="st">Volver</div><div class="sd">Recuerda, recomienda y repite</div></div>
+
+      <div class="jkey" style="--r:2; --c:1 / 8;"></div>
+      <div class="jlabel" style="--r:2; --c:1;"><img class="jicon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJJY29ucyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNjQgNjQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojZWFmNGZmO30uY2xzLTJ7ZmlsbDojMDIzMDVmO30uY2xzLTN7ZmlsbDojMzk5YWZlO30uY2xzLTR7ZmlsbDojZmZmZmZmO30uY2xzLTV7ZmlsbDojMDE2ZGRkO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNC45NTQsMzEuODk5Yy0xLjY1MS0xLjE5MS0yLjcyNi0zLjEyNy0yLjcyNi01LjMxNCwwLTMuNjIsMi45NDQtNi41NTQsNi41NzUtNi41NTRzNi41NzQsMi45MzQsNi41NzQsNi41NTRjMCwyLjE4Ny0xLjA3NCw0LjEyNC0yLjcyNiw1LjMxNCwzLjU4OS41MTMsNi43MjksMi44ODQsNy44MDIsNi40MDdsLjMzOSwxLjExNGMyLjUxMy0yLjgzMyw0LjA1My02LjU0OCw0LjA1My0xMC42MjQsMC04Ljg0Ny03LjE5Ni0xNi4wNDUtMTYuMDQtMTYuMDQ1cy0xNi4wNCw3LjE5OC0xNi4wNCwxNi4wNDVjMCw0LjA3NSwxLjUzOSw3Ljc4OSw0LjA1MSwxMC42MjJsLjMzNC0xLjEwMWMxLjA3LTMuNTI4LDQuMjExLTUuOTA0LDcuODA0LTYuNDE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI4LjgwNiw0NC44NDFjNC43NjksMCw5LjA0Ni0yLjEwNSwxMS45ODctNS40MmwtLjMzOS0xLjExNGMtMS4wNzMtMy41MjQtNC4yMTItNS44OTQtNy44MDItNi40MDcsMS42NTEtMS4xOTEsMi43MjYtMy4xMjcsMi43MjYtNS4zMTQsMC0zLjYyLTIuOTQzLTYuNTU0LTYuNTc0LTYuNTU0cy02LjU3NSwyLjkzNC02LjU3NSw2LjU1NGMwLDIuMTg3LDEuMDc1LDQuMTI0LDIuNzI2LDUuMzE0LTMuNTkzLjUxNC02LjczNCwyLjg5LTcuODA0LDYuNDE4bC0uMzM0LDEuMTAxYzIuOTQxLDMuMzE3LDcuMjE5LDUuNDIzLDExLjk4OSw1LjQyM1oiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00MS42NjEsNDkuOTlzMCwwLDAsMGMzLjM5OS0yLjA3LDYuMjYzLTQuOTM1LDguMzMzLTguMzM1bC4yODEuMjgxYy0uNTc5LDQuMzkyLTIuNjYsOC4yNjYtNS42NjgsMTEuMDAxbDYuMjA3LDYuMjA5YzEuMTM5LDEuMTM5LDIuOTg1LDEuMTM5LDQuMTI0LDBsNC4yMDgtNC4yMWMxLjEzOS0xLjEzOSwxLjEzOS0yLjk4NiwwLTQuMTI2bC05LjE1Mi05LjE1NWMyLjI4NC0zLjc1MiwzLjYwMS04LjE1NCwzLjYwMS0xMi44NTksMC0xMy42NzMtMTEuMTItMjQuNzk2LTI0Ljc4OS0yNC43OTYtOC40NjEsMC0xNS45NDIsNC4yNjUtMjAuNDE3LDEwLjc1Ni0xLjc1LDUuOTM5LTEuNjQ2LDEyLjI0OS4zOTUsMTguMDA1LDEuMSwzLjEwMywyLjc1MSw2LjA0Nyw0Ljk5Nyw4LjY4LjYwNi43MSwxLjI0OSwxLjM2OSwxLjkxLDIuMDAzLDEuMDYxLDEuMDE4LDIuMTg0LDEuOTQ0LDMuMzY4LDIuNzY0LDEuMDMzLjcxNSwyLjEwNSwxLjM1OCwzLjIxNCwxLjkyMiw1LjM4NCwyLjczNywxMS41NjgsMy42OCwxNy42NDcsMi43NzVNMzMuNzEyLDguOTMxYzUuNDc5LTEuMzM5LDExLjAxLDIuMDM1LDEyLjM1NCw3LjUzNy4wOTYuMzkzLjE2OC43ODcuMjE3LDEuMTc5LjAyNS4yMDItLjAxNS4zNjQtLjA4Mi41MDMtLjI3OC41NzktMS4yMDcuNjA0LTEuNjgxLS4wOTktMi41MzMtMy43NTgtNi4zNDUtNi40NDktMTAuNjU2LTcuNTk1LS44MDEtLjIxMy0uOTY5LTEuMjE3LS4yNDQtMS40ODQuMDMyLS4wMTIuMDU2LS4wMzEuMDkyLS4wNFpNMTYuODE3LDM5LjQxOGMtMi41MTEtMi44MzMtNC4wNTEtNi41NDctNC4wNTEtMTAuNjIyLDAtOC44NDcsNy4xOTYtMTYuMDQ1LDE2LjA0LTE2LjA0NXMxNi4wNCw3LjE5OCwxNi4wNCwxNi4wNDVjMCw0LjA3Ni0xLjU0LDcuNzkxLTQuMDUzLDEwLjYyNC0yLjk0MSwzLjMxNi03LjIxOCw1LjQyLTExLjk4Nyw1LjQycy05LjA0OC0yLjEwNi0xMS45ODktNS40MjNaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNNDYuMDY2LDE2LjQ2OGMtMS4zNDQtNS41MDItNi44NzUtOC44NzYtMTIuMzU0LTcuNTM3LS4wMzYuMDA5LS4wNi4wMjgtLjA5Mi4wMzktLjcyNC4yNjctLjU1NywxLjI3MS4yNDQsMS40ODQsNC4zMTEsMS4xNDYsOC4xMjMsMy44MzcsMTAuNjU2LDcuNTk1LjQ3NC43MDMsMS40MDMuNjc4LDEuNjgxLjA5OS4wNjctLjEzOS4xMDctLjMwMS4wODItLjUwMy0uMDQ5LS4zOTItLjEyMS0uNzg2LS4yMTctMS4xNzlaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNNDkuOTk0LDQxLjY1NWMtMi4wNywzLjQtNC45MzQsNi4yNjUtOC4zMzMsOC4zMzUsMCwwLDAsMCwwLDBsMi45NDYsMi45NDdoMGMzLjAwOC0yLjczNSw1LjA4OS02LjYwOSw1LjY2OC0xMS4wMDFsLS4yODEtLjI4MVoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0yMi4yNzEsNDguMTI5Yy0xLjEwOS0uNTYzLTIuMTgxLTEuMjA2LTMuMjE0LTEuOTIyLTEuMTgzLS44Mi0yLjMwNi0xLjc0Ni0zLjM2OC0yLjc2NC0uNjYxLS42MzQtMS4zMDQtMS4yOTMtMS45MS0yLjAwMy0yLjI0NS0yLjYzMy0zLjg5Ny01LjU3Ny00Ljk5Ny04LjY4LTIuMDQtNS43NTYtMi4xNDQtMTIuMDY1LS4zOTUtMTguMDA1LjAxNy0uMDU3LjA4My0uMDg3LjEtLjE0NC0yLjc5Niw0LjAxNC00LjQ4OSw4Ljg2Ni00LjQ4OSwxNC4xMjksMCwzLjg1OC44ODEsNy41MSwyLjQ1MiwxMC43NjYsNC4wMDcsOC4zMDIsMTIuNTAzLDE0LjAzLDIyLjMzNiwxNC4wMyw0LjAwMiwwLDcuNzgzLS45NDksMTEuMTI5LTIuNjM0LTYuMDc5LjkwNS0xMi4yNjMtLjAzOS0xNy42NDctMi43NzVaIi8+PC9zdmc+" alt="" /><span class="jtxt"><span class="ln">Marketing <span class="jkeytag">Clave</span></span><span class="lp">Marketing Cloud</span><span class="jtoday part"><span class="dot"></span> En parte hoy</span></span></div>
+      <div class="jtrack" style="--r:2; --c:2 / 8;"></div>
+      <div class="jbar" style="--r:2; --c:2 / 5;"><span><strong>Atraer y convertir.</strong> Campañas por segmento y ofertas que llevan la reserva al canal directo.</span></div>
+      <div class="jbar" style="--r:2; --c:6 / 8;"><span><strong>Traer de vuelta.</strong> Mensajes por aniversario, inactividad o afinidad.</span></div>
+
+      <div class="jlabel jdim" style="--r:3; --c:1;"><img class="jicon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJJY29ucyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNjQgNjQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMDQ3MGUxO30uY2xzLTJ7ZmlsbDojMDIyNzRkO30uY2xzLTN7ZmlsbDojZmZmZmZmO30uY2xzLTR7ZmlsbDojMDY1NGE1O308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik03LjE5OSw2MGMuMTg1LDAsLjM2OS0uMDE2LjU1MS0uMDQ4LDcuODQxLTEuMzY3LDE1LjkwNi0yLjA4LDI0LjEzNy0yLjA4czE2LjI4Mi43MTIsMjQuMTE3LDIuMDc2Yy4xOTYuMDM0LjM5NC4wNTEuNTkyLjA1MSwxLjg4OCwwLDMuNDE5LTEuNTM1LDMuNDE5LTMuNDNWOC4yODJjMC0yLjY2NS0yLjQzNi00LjY1OC01LjA1Ny00LjIyMi03LjUwNSwxLjI0OC0xNS4yMTIsMS44OTgtMjMuMDcxLDEuODk4LTcuNzcyLDAtMTUuMzk2LS42MzUtMjIuODIzLTEuODU3LTIuNjE5LS40MzEtNS4wNDksMS41NjEtNS4wNDksNC4yMjN2NDguNDgyYzAsMS43NjQsMS40MjUsMy4xOTQsMy4xODQsMy4xOTRaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNNCwxOS4wMzJ2MjMuNDI0bDUuNjIxLTUuMjY1Yy0yLjQ0OS00LjUyNC00LjA4Mi0xMC4wMzQtNS42MjEtMTguMTU5WiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE3LjMsNDYuODUyYy0xLjgzOS0xLjc0NC0zLjQwOC0zLjQzMy00Ljc3My01LjIwMWwtOC41MjgsNy45Nzh2Ny4xNzdjMCwxLjc2NCwxLjQyNiwzLjE5NCwzLjE4NCwzLjE5NC4xODUsMCwuMzY5LS4wMTYuNTUxLS4wNDgsNy44NDEtMS4zNjcsMTUuOTA2LTIuMDgsMjQuMTM3LTIuMDgsNy4xOTksMCwxNC4yNzIuNTQ1LDIxLjE3OCwxLjU5Ny0xMy44MjItMy4yNS0yNy4yMjUtNC41MzMtMzUuNzUtMTIuNjE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ4LjY1NiwxOS42NDRjLS4xMjMtLjM1OS0uMzE5LS42NzgtLjU2OC0uOTQzbC0uMDAzLS4wMDNzLS4wMDMtLjAwMy0uMDA0LS4wMDRjLS4wMTEtLjAxMi0uMDIzLS4wMjQtLjAzNC0uMDM2bC0uMDAzLS4wMDNzLS4wMDUtLjAwNS0uMDA4LS4wMDhsLS4wMDItLjAwM2MtLjAwOC0uMDA4LS4wMTYtLjAxNi0uMDI0LS4wMjQtLjAxLS4wMDktLjAyLS4wMTktLjAyOS0uMDI4bC0uMDA5LS4wMDhjLS4yMzYtLjIyMy0uNTE0LS40MDMtLjgyNS0uNTI3LS4wMDgtLjAwMy0uMDE2LS4wMDYtLjAyNS0uMDA5LS4wMDktLjAwMy0uMDE4LS4wMDctLjAyNy0uMDEtLjI5Ny0uMTEyLS42MTctLjE3MS0uOTQ2LS4xNjctLjAxOSwwLS4wMzgsMC0uMDU3LjAwMWgtLjAwNGMtLjEyNy4wMDQtLjI1Mi4wMTgtLjM3NC4wNGwtLjU4MS4wOTNjLTYuNDIzLDEuMDI1LTEwLjk4NiwxLjU0NC0xNy43MywxLjU0NC0xLjQ0OSwwLTIuNjI0LDEuMTc5LTIuNjI0LDIuNjMzczEuMTc1LDIuNjMzLDIuNjI0LDIuNjMzYzQuMzI4LDAsNy44MTktLjIwNywxMS4zNzYtLjYwNmwtMTIuNTM4LDEyLjU5LTYuMDE0LTYuMDU2Yy0uOTgtLjk4Ny0yLjU1NC0xLjAzNC0zLjU5MS0uMTE4bC0uMDQ5LjA0NC02Ljk2NSw2LjUyMy01LjYyMSw1LjI2NXY3LjE3M2w4LjUyOC03Ljk3OCw1Ljc2Ny01LjM5NSw2LjA4Niw2LjEyN2MuNDkyLjQ5NSwxLjE2Ljc3NCwxLjg1Ni43NzQuNjk3LDAsMS4zNjUtLjI3NywxLjg1Ny0uNzcybDE0LjM4OS0xNC40NWMtLjM5NywzLjU2Ni0uNjAzLDcuMDY4LS42MDMsMTEuNDA3LDAsMS40NTQsMS4xNzUsMi42MzMsMi42MjQsMi42MzNzMi42MjMtMS4xNzksMi42MjMtMi42MzNjMC02Ljc2Ny41MTgtMTEuMzQ2LDEuNTM5LTE3Ljc5MmwuMDkyLS41NzdjLjAyNi0uMTQ1LjA0MS0uMjkzLjA0Mi0uNDQzLDAtLjAwOSwwLS4wMTksMC0uMDI4LDAtLjAwOSwwLS4wMTksMC0uMDI4LS4wMDMtLjI4OC0uMDUzLS41NjgtLjE0My0uODNaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNTQuMzg4LDguNzZjLjU5LS4wOTMsMS4wNzQuMTY0LDEuMjY2LjUzMy4xNjUuMjczLjIzNy42My4xNTgsMS4wMDQtLjM3MiwxLjc3OC0uNjYxLDMuNzE1LS44NDMsNS43NDktLjA3My44MTQtLjk0NSwxLjI4OS0xLjUwNi42OTYtLjM2Ni0uMzg3LS42NzItLjgyOS0uOTAzLTEuMzExLS40ODMtLjkwOC0uNzU5LTEuNTI0LTEuNzc5LTIuMTE1LS44MS0uNDY5LTIuMTY5LS41NTYtMy4xNzUtLjYxNS0uMjU2LS4wMS0uNTA4LS4wMjctLjc1Ni0uMDUyLS4wMzgtLjAwNC0uMDc0LS4wMDctLjEwOC0uMDEyLTEuMzc4LS4xNTEtMi42MTctLjUzMy0zLjYwNS0xLjA5Mi0uOTU2LS41NDEtLjQyNy0xLjY5Mi42Ny0xLjczNSwyLjA4OC0uMDgxLDQuMzAzLS4yNDksNi41OS0uNTA5LDEuMzY2LS4xNTUsMi43LS4zMzcsMy45OS0uNTQyWiIvPjwvc3ZnPg==" alt="" /><span class="jtxt"><span class="ln">Ventas</span><span class="lp">Sales Cloud</span></span></div>
+      <div class="jtrack" style="--r:3; --c:2 / 8;"></div>
+      <div class="jbar sales jdim" style="--r:3; --c:2 / 4;"><span><strong>Cuentas corporativas.</strong> Convenios, grupos y eventos.</span></div>
+
+      <div class="jlabel jdim" style="--r:4; --c:1;"><img class="jicon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJJY29ucyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNjQgNjQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDpub25lO30uY2xzLTJ7ZmlsbDojNzJiN2ZlO30uY2xzLTN7ZmlsbDojZmZmZmZmO30uY2xzLTR7ZmlsbDojMDY3MmUzO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNi41NzIsNTEuNzdjLS4zODUtLjE0OC0uNzQ1LS4zNzktMS4wNDktLjY5NC4zMDYuMzE2LjY2NS41NDcsMS4wNDkuNjk0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLDIxLjc4OGMwLTguNTcyLTYuOTQ5LTE1LjUyMS0xNS41MjEtMTUuNTIxaDBjLS42NDEsMC0xLjI3Mi4wMzktMS44OTIuMTE0LS45My4xMTMtMS44MzUuMzA5LTIuNzA4LjU3OS0uNC4xMjQtLjc5My4yNjMtMS4xNzguNDE4LTEuMTU2LjQ2NC0yLjI0MiwxLjA2Mi0zLjI0MSwxLjc3Ny0uMzMzLjIzOC0uNjU2LjQ4OS0uOTY5Ljc1Mi0uOTM4Ljc4OS0xLjc4MSwxLjY4Ny0yLjUwOSwyLjY3NC0uMzE4LS40MjctLjY2My0uODMyLTEuMDIyLTEuMjIzLS4wMzUtLjAzOS0uMDY1LS4wODItLjEwMS0uMTIxLS43OTctLjg1Mi0xLjY4OS0xLjYxNS0yLjY2LTIuMjctLjMwMy0uMjA1LS42MTQtLjM5OS0uOTMyLS41ODMtLjgxMy0uNDY5LTEuNjc4LS44NTgtMi41NzYtMS4xNzYtLjMxMS0uMTEtLjYyNi0uMjEtLjk0NS0uMy0uMzIxLS4wOTEtLjY0Ni0uMTcyLS45NzQtLjI0My0uOTg1LS4yMTMtMi4wMDUtLjMzNS0zLjA1MS0uMzQ5aC0uMjAxYy0uMzczLS4wMDEtLjc0My4wMTItMS4xMDkuMDM4LS4xMTkuMDA4LS4yMzUuMDI2LS4zNTMuMDM3LS4yNDYuMDIzLS40OTMuMDQ0LS43MzUuMDc5LS4xMzkuMDItLjI3NS4wNDktLjQxNC4wNzMtLjIxOC4wMzctLjQzNy4wNzEtLjY1MS4xMTctLjE0Ny4wMzEtLjI5LjA3Mi0uNDM1LjEwOC0uMjAyLjA0OS0uNDA0LjA5Ni0uNjAzLjE1My0uMTQ5LjA0My0uMjk0LjA5NS0uNDQxLjE0Mi0uMTkuMDYxLS4zODIuMTE5LS41NjguMTg3LS4xNDYuMDUzLS4yODkuMTE1LS40MzMuMTczLS4xODIuMDczLS4zNjYuMTQzLS41NDUuMjIyLS4xNDMuMDY0LS4yODIuMTM1LS40MjMuMjAzLS4xNzQuMDg0LS4zNDkuMTY1LS41Mi4yNTUtLjE0LjA3NC0uMjc2LjE1NS0uNDEzLjIzMy0uMTQuMDc5LS4yODIuMTUzLS40MTkuMjM3bC0uMDA0LjAwOGMtMS4zNzEuODM2LTIuNTk2LDEuODgzLTMuNjQ0LDMuMDg4LS43NjksMi4yMDQtMi40NjQsOC41MTYuNzUxLDE0LjUwMiw0LjI5OSw4LjAwNSwyMi4zNTEsMjEuODEyLDM1LjM1NiwxOC4zODEuNDcyLS41MzUuOTMyLTEuMDgsMS40MTEtMS42MDguMjA5LS4yMzEuNDE1LS40NjUuNjI2LS42OTQsMS4yMTQtMS4zMiwyLjQ1Ni0yLjYxNiwzLjcxOC0zLjg5LjI3Ny0uMjc5LjU1Ny0uNTU2LjgzNS0uODMzLDEuMy0xLjI5MiwyLjYxNy0yLjU2OCwzLjk2NS0zLjgxMS4wMDYtLjAwNi4wMTMtLjAxMi4wMTktLjAxOCwzLjM2OS0yLjg0Nyw1LjUwOS03LjEwNCw1LjUwOS0xMS44NjEsMC0uMDA4LDAtLjAxNiwwLS4wMjQsMC0uMDA4LDAtLjAxNiwwLS4wMjRaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNOC41NiwyNi4xNjljLTMuMjE1LTUuOTg3LTEuNTItMTIuMjk4LS43NTEtMTQuNTAyLS44MjEuOTQzLTEuNTM2LDEuOTgtMi4xMTEsMy4xMDMtMS4wODUsMi4xMTktMS42OTgsNC41MjEtMS42OTgsNy4wNjYsMCw0Ljc1OSwyLjE0MSw5LjAxNyw1LjUxMywxMS44NjQsNy4zODksNi44MDYsMTQuMDY5LDE0LjM3LDE5LjkxNiwyMi41NjlsLjU2LjU4YzEuMTM5LDEuMTc5LDMuMDI5LDEuMTc5LDQuMTY4LDBsLjAxMy0uMDE0YzEuMjctMS44LDIuNTg5LTMuNTYyLDMuOTM4LTUuMywxLjEwNy0xLjQyNiwyLjIzNS0yLjgzMywzLjM5My00LjIxNi4xNzktLjIxNC4zNjMtLjQyMy41NDMtLjYzNS42MTItLjcyMiwxLjI0Ni0xLjQyNCwxLjg3Mi0yLjEzMy0xMy4wMDYsMy40MzEtMzEuMDU4LTEwLjM3Ny0zNS4zNTYtMTguMzgxWk0zNS41MjIsNTEuMDc2Yy4zMDQuMzE1LjY2NC41NDYsMS4wNDkuNjk0LS4zODUtLjE0Ny0uNzQ0LS4zNzgtMS4wNDktLjY5NFoiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00My4wNTcsMTAuODJjNS41MTUtMS4zNDgsMTEuMDgzLDIuMDQ4LDEyLjQzNiw3LjU4NS4xOS43NzcuMjg3LDEuNTU1LjI5OCwyLjMyMS4wMTgsMS4yOTQtMS42MDYsMS40MzctMi4zMTUuMzU0LTIuNTAzLTMuODIyLTYuMzA5LTYuNTc4LTEwLjYzMS03Ljc4Ny0xLjI0NC0uMzQ4LTEuNjAzLTEuOTM1LS4zNjgtMi4zMTQuMTktLjA1OC4zODQtLjExMi41OC0uMTZaIi8+PC9zdmc+" alt="" /><span class="jtxt"><span class="ln">Servicio</span><span class="lp">Service Cloud</span></span></div>
+      <div class="jtrack" style="--r:4; --c:2 / 8;"></div>
+      <div class="jbar jdim" style="--r:4; --c:3 / 7;"><span><strong>Atender.</strong> Central de reservas, solicitudes y casos, con la historia del huésped a la vista en cada contacto.</span></div>
+
+      <div class="jkey" style="--r:5; --c:1 / 8;"></div>
+      <div class="jlabel" style="--r:5; --c:1;"><img class="jicon tile full" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMTAwIiB3aWR0aD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNDY3IDYzNCAzNTAgODAwbC0zMC04MGgtODBsMTAyLTEzOWMyMCAxMiA0MSAxNCA1NiAxN2wxNCAyIDEwIDhjMTIgOCAyNyAyMCA0NSAyNm0xOTEtNTNjLTIwIDEyLTQxIDE0LTU2IDE3bC0xNSAyLTEwIDhjLTExIDgtMjUgMjAtNDQgMjZsMTE3IDE2NiAzMC04MGg4MHpNNTAwIDMyMGMtMzkgMC03MCAzMS03MCA3MHMzMSA3MCA3MCA3MCA3MC0zMSA3MC03MC0zMS03MC03MC03MG0xOTAgNzBjMCAyNC0yNiA0My0zNSA2NC05IDIyLTQgNTQtMjEgNzAtMTYgMTYtNDggMTItNzAgMjEtMjEgOS00MCAzNS02NCAzNXMtNDMtMjYtNjQtMzVjLTIyLTktNTQtNC03MC0yMS0xNi0xNi0xMi00OC0yMS03MC05LTIxLTM1LTQwLTM1LTY0czI2LTQzIDM1LTY0YzktMjIgNC01NCAyMS03MCAxNi0xNiA0OC0xMiA3MC0yMSAyMS05IDQwLTM1IDY0LTM1czQzIDI2IDY0IDM1YzIyIDkgNTQgNCA3MCAyMSAxNiAxNiAxMiA0OCAyMSA3MCA5IDIxIDM1IDQwIDM1IDY0bS02MCAwYTEzMCAxMzAgMCAxIDAtMjYwIDAgMTMwIDEzMCAwIDEgMCAyNjAgMCIvPjwvc3ZnPg==" alt="" /><span class="jtxt"><span class="ln">Lealtad <span class="jkeytag">Clave</span></span><span class="lp">Loyalty Management</span><span class="jtoday"><span class="dot"></span> Hoy en la demo</span></span></div>
+      <div class="jtrack" style="--r:5; --c:2 / 8;"></div>
+      <div class="jbar loyalty" style="--r:5; --c:2 / 8;"><span>Inscripción al programa en la web</span><span>Estrellas por reservar directo</span><span>Nivel y preferencias listos para la llegada</span><span>Reconocimiento en recepción. Acumula y redime</span><span>Estrellas acreditadas al check-out</span><span>Ofertas con motivo para la próxima estadía</span></div>
+
+      <div class="jkey" style="--r:6; --c:1 / 8;"></div>
+      <div class="jlabel" style="--r:6; --c:1;"><img class="jicon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJJY29ucyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNjQgNjQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojN2ZiNWVkO30uY2xzLTJ7ZmlsbDojMWM3MGM3O30uY2xzLTN7ZmlsbDojZmZmZmZmO30uY2xzLTR7ZmlsbDojMTI0NjdjO30uY2xzLTV7ZmlsbDojYmVkOWY2O30uY2xzLTZ7ZmlsbDojYmVkOWY2O30uY2xzLTd7ZmlsbDojN2ZiNWVkO308L3N0eWxlPjwvZGVmcz48Y2lyY2xlIGNsYXNzPSJjbHMtNiIgY3g9IjMyIiBjeT0iMzIiIHI9IjI4Ii8+PGNpcmNsZSBjbGFzcz0iY2xzLTMiIGN4PSIzMS45MyIgY3k9IjExIiByPSI0LjIiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik0yMi43MDUsMTguNTU3YzEuNzc3LTEuNDkxLDIuMDA5LTQuMTQuNTE4LTUuOTE2LTEuNDkxLTEuNzc3LTQuMTQtMi4wMDktNS45MTYtLjUxOC0xLjc3NywxLjQ5MS0yLjAwOSw0LjE0LS41MTgsNS45MTYsMS40OTEsMS43NzcsNC4xNCwyLjAwOSw1LjkxNi41MThaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNMTIuOTMyLDMwLjQ2NmMyLjI4NS40MDMsNC40NjMtMS4xMjMsNC44NjUtMy40MDYuNDAzLTIuMjg1LTEuMTIzLTQuNDYzLTMuNDA2LTQuODY1LTIuMjg1LS40MDMtNC40NjMsMS4xMjMtNC44NjUsMy40MDYtLjQwMywyLjI4NSwxLjEyMyw0LjQ2MywzLjQwNiw0Ljg2NVoiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00Ny4wNzIsMTguMDRjMS40OTEtMS43NzcsMS4yNTktNC40MjUtLjUxOC01LjkxNi0xLjc3Ny0xLjQ5MS00LjQyNS0xLjI1OS01LjkxNi41MTgtMS40OTEsMS43NzctMS4yNTksNC40MjUuNTE4LDUuOTE2LDEuNzc3LDEuNDkxLDQuNDI1LDEuMjU5LDUuOTE2LS41MThaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNDYuMDY0LDI3LjA1OWMuNDAzLDIuMjg1LDIuNTgyLDMuODA5LDQuODY1LDMuNDA2LDIuMjg1LS40MDMsMy44MDktMi41ODIsMy40MDYtNC44NjUtLjQwMy0yLjI4NS0yLjU4Mi0zLjgwOS00Ljg2NS0zLjQwNi0yLjI4NS40MDMtMy44MDksMi41ODItMy40MDYsNC44NjVaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTIuNDg3LDUwLjU4OWMtMS4zNy02Ljg1Ny03LjAyMi0xMS45NTMtMTMuODUtMTIuNzUsMi42ODUtMi4wMTEsNC40MjItNS4yMTEsNC40MjItOC44MTYsMC02LjA4Ny00Ljk1MS0xMS4wMjItMTEuMDU5LTExLjAyMnMtMTEuMDU5LDQuOTM1LTExLjA1OSwxMS4wMjJjMCwzLjYwNSwxLjczNyw2LjgwNiw0LjQyMiw4LjgxNy00LjQwMi41MTUtOC4zMDcsMi44MjQtMTAuODk5LDYuMjMyLjIzNC4yOTUuMjI0LjMwNS0uMDA5LjAxMi0uMDUxLjA2Ny0uMS4xMzUtLjE1LjIwMy0uMjQ3LjMzNi0uNDgxLjY4My0uNzAyLDEuMDQtLjA2OC4xMDktLjEzOS4yMTYtLjIwNC4zMjctLjI2NC40NS0uNTA4LjkxNC0uNzI5LDEuMzkzLS4wNDYuMTAxLS4wODUuMjA1LS4xMjkuMzA3LS4xNzIuMzk2LS4zMjguODAxLS40NjksMS4yMTQtLjA1LjE0Ny0uMS4yOTQtLjE0Ni40NDMtLjE1NS41MDMtLjI5NCwxLjAxNS0uNDAxLDEuNTQtLjAwMy4wMTMtLjAwNy4wMjYtLjAxLjAzOWwtLjA4MS40MDZjLjg1Mi45MjIsMS43NjMsMS43OSwyLjczMSwyLjU5MS4wMTIuMDEuMDIzLjAyLjAzNS4wMjkuMzI1LjI2OC42NTYuNTI3Ljk5My43OC4wMjguMDIxLjA1Ny4wNDMuMDg1LjA2NS4zMjYuMjQzLjY1Ny40NzguOTkzLjcwNi4wNDIuMDI4LjA4My4wNTcuMTI1LjA4NS4zMjguMjIuNjYxLjQzMy45OTguNjQuMDU0LjAzMy4xMDcuMDY2LjE2MS4wOTkuMzMuMTk5LjY2NS4zOTEsMS4wMDQuNTc3LjA2NC4wMzUuMTI5LjA3LjE5My4xMDUuMzMzLjE3OS42Ny4zNTIsMS4wMTEuNTE4LjA3NS4wMzYuMTUuMDcyLjIyNC4xMDcuMzM1LjE1OS42NzMuMzEzLDEuMDE1LjQ1OS4wODUuMDM2LjE3LjA3MS4yNTUuMTA2LjMzNy4xNC42NzcuMjc1LDEuMDIxLjQwMy4wOTMuMDM0LjE4Ny4wNjcuMjgxLjEuMzM5LjEyMS42OC4yMzgsMS4wMjUuMzQ3LjEwNC4wMzIuMjA4LjA2Mi4zMTIuMDkzLjMzOS4xMDIuNjguMjAxLDEuMDI0LjI5MS4xMTUuMDMuMjMyLjA1Ni4zNDcuMDg0LjMzNy4wODMuNjc2LjE2NCwxLjAxOC4yMzUuMTI4LjAyNi4yNTguMDQ4LjM4Ny4wNzMuMzM0LjA2NC42NjguMTI3LDEuMDA2LjE4LjE0NS4wMjIuMjkyLjAzOC40MzcuMDU5LjMyNS4wNDUuNjUuMDkuOTc4LjEyNC4xOC4wMTguMzYzLjAyOC41NDQuMDQzLjI5OC4wMjUuNTk1LjA1My44OTUuMDY4LjMyNy4wMTcuNjU3LjAyMS45ODcuMDI2LjE1Ny4wMDMuMzEyLjAxMi40NjkuMDEyLjY2MywwLDEuMzE5LS4wMywxLjk3LS4wNzYuMTMyLS4wMDkuMjY0LS4wMTkuMzk2LS4wMywxLjMzNi0uMTEyLDIuNjQ3LS4zMTYsMy45MjMtLjYxLjA2Ni0uMDE1LjEzMS0uMDMuMTk3LS4wNDUuNjAxLS4xNDMsMS4xOTItLjMxMiwxLjc3OC0uNDkzLjE1LS4wNDYuMy0uMDkyLjQ0OS0uMTQxLjU0NS0uMTc5LDEuMDg0LS4zNzEsMS42MTQtLjU4Mi4xNjEtLjA2NC4zMTktLjEzMy40NzktLjIuNDE1LS4xNzQuODI0LS4zNTcsMS4yMjgtLjU1LjE2My0uMDc3LjMyNy0uMTUxLjQ4OC0uMjMxLjQ2NC0uMjMzLjkxOC0uNDgxLDEuMzY3LS43MzkuMjE4LS4xMjUuNDMzLS4yNTIuNjQ3LS4zODIuMzI1LS4xOTguNjQ1LS40MDQuOTYxLS42MTUsMS44NTktMS4yMzcsMy41NzEtMi42NzQsNS4wODEtNC4zMDhsLS4wODItLjQwOVoiLz48cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNS4xNyw0NC45NTRjLS4yNDUtLjI4Ny0uNDgzLS41NzctLjcxNS0uODcxLS4wNTEuMDY3LS4xLjEzNS0uMTUuMjAzLS4yNDcuMzM2LS40ODEuNjgzLS43MDIsMS4wNC0uMDY4LjEwOS0uMTM5LjIxNi0uMjA0LjMyNy0uMjY0LjQ1LS41MDguOTE0LS43MjksMS4zOTMtLjA0Ni4xMDEtLjA4NS4yMDUtLjEyOS4zMDctLjE3Mi4zOTYtLjMyOC44MDEtLjQ2OSwxLjIxNC0uMDUuMTQ3LS4xLjI5NC0uMTQ2LjQ0My0uMTU1LjUwMy0uMjk0LDEuMDE1LS40MDEsMS41NC0uMDAzLjAxMy0uMDA3LjAyNi0uMDEuMDM5bC0uMDgxLjQwNmMuODUyLjkyMiwxLjc2MywxLjc5LDIuNzMxLDIuNTkxLjAxMi4wMS4wMjMuMDIuMDM1LjAyOS4zMjUuMjY4LjY1Ni41MjcuOTkzLjc4LjAyOC4wMjEuMDU3LjA0My4wODUuMDY1LjMyNi4yNDMuNjU3LjQ3OC45OTMuNzA2LjA0Mi4wMjguMDgzLjA1Ny4xMjUuMDg1LjMyOC4yMi42NjEuNDMzLjk5OC42NC4wNTQuMDMzLjEwNy4wNjYuMTYxLjA5OS4zMy4xOTkuNjY1LjM5MSwxLjAwNC41NzcuMDY0LjAzNS4xMjkuMDcuMTkzLjEwNS4zMzMuMTc5LjY3LjM1MiwxLjAxMS41MTguMDc1LjAzNi4xNS4wNzIuMjI0LjEwNy4zMzUuMTU5LjY3My4zMTMsMS4wMTUuNDU5LjA4NS4wMzYuMTcuMDcxLjI1NS4xMDYuMzM3LjE0LjY3Ny4yNzUsMS4wMjEuNDAzLjA5My4wMzQuMTg3LjA2Ny4yODEuMS4zMzkuMTIxLjY4LjIzOCwxLjAyNS4zNDcuMTA0LjAzMi4yMDguMDYyLjMxMi4wOTMuMzM5LjEwMi42OC4yMDEsMS4wMjQuMjkxLjExNS4wMy4yMzIuMDU2LjM0Ny4wODQuMzM3LjA4My42NzYuMTY0LDEuMDE4LjIzNS4xMjguMDI2LjI1OC4wNDguMzg3LjA3My4zMzQuMDY0LjY2OC4xMjcsMS4wMDYuMTguMTQ1LjAyMi4yOTIuMDM4LjQzNy4wNTkuMzI1LjA0NS42NS4wOS45NzguMTI0LjE4LjAxOC4zNjMuMDI4LjU0NC4wNDMuMjk4LjAyNS41OTUuMDUzLjg5NS4wNjguMzI3LjAxNy42NTcuMDIxLjk4Ny4wMjYuMTU3LjAwMy4zMTIuMDEyLjQ2OS4wMTIuNjYzLDAsMS4zMTktLjAzLDEuOTctLjA3Ni4xMzItLjAwOS4yNjQtLjAxOS4zOTYtLjAzLDEuMzM2LS4xMTIsMi42NDctLjMxNiwzLjkyMy0uNjEuMDY2LS4wMTUuMTMxLS4wMy4xOTctLjA0NSwzLjM5NC0uODA3LDYuNTUtMi4yMjksOS4zMzktNC4xNDctMTEuODU0LDIuODUzLTI0LjUzMy0uNjItMzIuNjQ1LTEwLjEzN1oiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00MC40NzYsMjcuOTA1Yy0uMDM5LS4zMDgtLjA5NS0uNjE3LS4xNzEtLjkyNy0xLjA1Ny00LjMyNC01LjQwNS02Ljk3Ni05LjcxMy01LjkyNC0uNjYxLjE2Mi0uNTM5LDEuMDIzLjEyLDEuMTk4LDMuMzg5LjksNi4zODYsMy4wMTYsOC4zNzgsNS45Ny40NjIuNjg1LDEuNDg5LjUwMywxLjM4Ni0uMzE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTguOTc3LDQ3LjkzYy0uMTc4LS4yNTYtLjM1LS41MTctLjUxOS0uNzguMTY5LjI2My4zNDEuNTIzLjUxOS43OFoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0xMC41NjgsNTAuMDEyYy0uMjI1LS4yNjgtLjQ0My0uNTQyLS42NTktLjgxOC4yMTUuMjc2LjQzMy41NS42NTkuODE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTExLjQzLDUwLjk5MWMtLjI1Ny0uMjc4LS41MDYtLjU2My0uNzUyLS44NTEuMjQ2LjI4OC40OTUuNTczLjc1Mi44NTFaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNOS43NSw0OC45OTFjLS4yLS4yNjEtLjM5My0uNTI3LS41ODMtLjc5NS4xOTEuMjY4LjM4NC41MzQuNTgzLjc5NVoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTciIHBvaW50cz0iMTEuNDMzIDUwLjk5NCAxMS40MzQgNTAuOTk0IDExLjQzIDUwLjk5MSAxMS40MzMgNTAuOTk0Ii8+PHBhdGggY2xhc3M9ImNscy03IiBkPSJNOS4xNjcsNDguMTk2Yy0uMDYzLS4wODktLjEyNy0uMTc3LS4xODktLjI2Ni4wNjIuMDkuMTI2LjE3OC4xODkuMjY2WiIvPjxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTkuOTA5LDQ5LjE5NGMtLjA1My0uMDY4LS4xMDctLjEzNS0uMTYtLjIwMy4wNTIuMDY4LjEwNy4xMzUuMTYuMjAzWiIvPjxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTguNDU4LDQ3LjE1Yy0uMDY5LS4xMDYtLjEzOC0uMjEyLS4yMDUtLjMxOS4wNjcuMTA3LjEzNi4yMTMuMjA1LjMxOVoiLz48cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik0xMC42NzksNTAuMTM5Yy0uMDM3LS4wNDMtLjA3NC0uMDg1LS4xMTEtLjEyOC4wMzYuMDQzLjA3NC4wODUuMTExLjEyOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik03LjY2NCwyMy45MWMuMDI5LTIuMzg5LjMxMi00LjgwNS44NTEtNy4xNjMtMS43NjYsMi43MTItMy4wNjksNS43Ny0zLjgxMSw5LjAyMi0uMDE0LjA2MS0uMDI5LjEyMi0uMDQyLjE4NC0uMTQuNjMzLS4yNjEsMS4yNzMtLjM1NywxLjkyMS0uMDAxLjAwOC0uMDAyLjAxNS0uMDAzLjAyMywwLC4wMDYtLjAwMS4wMTMtLjAwMi4wMTksMCwwLDAsMCwwLS4wMDEtLjA4Ny41OTMtLjE1LDEuMTk0LS4xOTksMS43OTktLjAxMS4xMzQtLjAyMi4yNjktLjAzMS40MDQsMCwuMDAzLDAsLjAwNSwwLC4wMDhoMGMwLC4wMDYsMCwuMDEzLDAsLjAyLS4wNC42MTMtLjA2OSwxLjIzLS4wNjksMS44NTQsMCwuMDAyLDAsLjAwNCwwLC4wMDYsMCwuMDAyLDAsLjAwMywwLC4wMDUuMDAzLDcuMzI4LDIuODI0LDEzLjk5NCw3LjQzMywxOC45ODNsLjA4MS0uNDA0Yy4wMDMtLjAxNC4wMDgtLjAyNy4wMTEtLjA0MS4xMDYtLjUyNS4yNDUtMS4wMzcuNDAxLTEuNTQuMDQ2LS4xNDkuMDk2LS4yOTYuMTQ2LS40NDMuMTQxLS40MTMuMjk3LS44MTguNDY5LTEuMjE0LjA0NC0uMTAyLjA4My0uMjA2LjEyOS0uMzA3LjIyLS40NzkuNDY1LS45NDIuNzI5LTEuMzkzLjA2NS0uMTExLjEzNi0uMjE4LjIwNC0uMzI3LjIyMS0uMzU3LjQ1NS0uNzAzLjcwMi0xLjA0LjA1LS4wNjguMDkxLS4xNDQuMTQzLS4yMTEuMDAyLjAwMy4wMDUuMDA2LjAwNy4wMDkuMDAzLS4wMDQuMDA2LS4wMDguMDA5LS4wMTItNC42NTgtNS44NzktNi44ODYtMTIuOTkzLTYuNzk5LTIwLjE2MVoiLz48L3N2Zz4=" alt="" /><span class="jtxt"><span class="ln">Datos <span class="jkeytag">Clave</span></span><span class="lp">Data Cloud</span></span></div>
+      <div class="jtrack" style="--r:6; --c:2 / 8;"></div>
+      <div class="jbar data" style="--r:6; --c:2 / 8;"><span><strong>Un solo perfil del huésped.</strong> Une el PMS, el motor de reservas, los restaurantes y el programa. Es la base de todas las franjas.</span></div>
+    </div>
+
+    <div class="punchline">Hoy vemos lealtad, con una parte de marketing: es donde más rápido se mueven
+    la recompra y el costo de adquisición. El resto del recorrido corre sobre la misma plataforma,
+    con menos proveedores y toda la información del huésped en un solo lugar.</div>
+    <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
+    <span class="pagenum">2 / 15</span>
+  </section>
+  <!-- ===== Recorrido del huésped (slide nueva) : fin ===== -->
+
+  <!-- 3 · El punto de partida -->
   <section id="s2" class="slide">
     <p class="eyebrow">El punto de partida</p>
     <h2>Estelar ya tiene un programa de lealtad <em>que funciona</em></h2>
@@ -432,10 +584,10 @@
     </table>
     <p class="foot-note">Reglas tomadas de las políticas públicas de siempreestelar.com (noviembre de 2026).</p>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">2 / 14</span>
+    <span class="pagenum">3 / 15</span>
   </section>
 
-  <!-- 3 · Valentina -->
+  <!-- 4 · Valentina -->
   <section id="s3" class="slide">
     <p class="eyebrow">Antes de hablar de plataformas</p>
     <h2>Conozcan a <em>Valentina</em></h2>
@@ -455,10 +607,10 @@
     <div class="punchline">Valentina es la huésped que Estelar quiere de vuelta. Hoy su historia
     está repartida entre el PMS, el portal HSE y las cuentas de restaurante, y nadie la ve completa.</div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">3 / 14</span>
+    <span class="pagenum">4 / 15</span>
   </section>
 
-  <!-- 4 · Elenco -->
+  <!-- 5 · Elenco -->
   <section id="s4" class="slide">
     <p class="eyebrow">El elenco de la demo</p>
     <h2>Cinco huéspedes, <em>cinco oportunidades</em></h2>
@@ -476,10 +628,10 @@
     </div>
     <p class="foot-note">Huéspedes ficticios, construidos para la demo.</p>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">4 / 14</span>
+    <span class="pagenum">5 / 15</span>
   </section>
 
-  <!-- 5 · Lo que queda sin ver -->
+  <!-- 6 · Lo que queda sin ver -->
   <section id="s5" class="slide">
     <p class="eyebrow">La oportunidad</p>
     <h2>El programa vive <em>al lado</em> de la operación</h2>
@@ -497,10 +649,10 @@
     <div class="punchline">Conectar el programa convierte estas cuatro brechas en variables que
     se miden: reconocimiento por huésped, mezcla de canales y valor por nivel.</div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">5 / 14</span>
+    <span class="pagenum">6 / 15</span>
   </section>
 
-  <!-- 6 · La matemática -->
+  <!-- 7 · La matemática -->
   <section id="s6" class="slide">
     <p class="eyebrow">El argumento de presupuesto</p>
     <h2>La matemática, antes que la plataforma</h2>
@@ -525,10 +677,10 @@
     sus preferencias y su historia.</div>
     <p class="foot-note">Estimaciones modeladas con benchmarks de programas de reserva directa. No son datos de Hoteles Estelar.</p>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">6 / 14</span>
+    <span class="pagenum">7 / 15</span>
   </section>
 
-  <!-- 7 · La propuesta -->
+  <!-- 8 · La propuesta -->
   <section id="s7" class="slide">
     <p class="eyebrow">La propuesta</p>
     <h2>HSE sobre <em>Salesforce Loyalty Management</em> y Data Cloud</h2>
@@ -552,10 +704,10 @@
     <p class="foot-note">Niveles y umbrales: propuesta para la demo <span class="tbc">a confirmar con Estelar</span>.
     Titanio y sus beneficios aparecen en las políticas actuales de HSE.</p>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">7 / 14</span>
+    <span class="pagenum">8 / 15</span>
   </section>
 
-  <!-- 8 · Demo: Guest 360 -->
+  <!-- 9 · Demo: Guest 360 -->
   <section id="s8" class="slide">
     <a class="live" href="https://aq1784554373641.lightning.force.com/lightning/n/EST_Guest360" target="_blank" rel="noopener"><span class="dot"></span> Demo en vivo · Huésped 360 <span class="ext">↗</span></a>
     <p class="eyebrow">Paso 1 · Salesforce</p>
@@ -570,10 +722,10 @@
     </div>
     <div class="punchline">Lo que antes estaba en tres sistemas, ahora es una sola historia.</div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">8 / 14</span>
+    <span class="pagenum">9 / 15</span>
   </section>
 
-  <!-- 9 · Demo: Recepción -->
+  <!-- 10 · Demo: Recepción -->
   <section id="s9" class="slide">
     <a class="live" href="frontdesk.html" target="_blank" rel="noopener"><span class="dot"></span> Demo en vivo · Consola de recepción <span class="ext">↗</span></a>
     <p class="eyebrow">Paso 2 · La recepción</p>
@@ -592,10 +744,10 @@
     <div class="punchline">La recepción también redime: un late checkout o una cena en Maki Bar,
     aplicados con un clic y con bono emitido al instante.</div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">9 / 14</span>
+    <span class="pagenum">10 / 15</span>
   </section>
 
-  <!-- 10 · Demo: Portal -->
+  <!-- 11 · Demo: Portal -->
   <section id="s10" class="slide">
     <a class="live" href="account.html" target="_blank" rel="noopener"><span class="dot"></span> Demo en vivo · Portal del huésped <span class="ext">↗</span></a>
     <p class="eyebrow">Paso 3 · El huésped</p>
@@ -610,10 +762,10 @@
     </div>
     <p class="foot-note">Demo: valentina.restrepo@example.com o HSE-100001.</p>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">10 / 14</span>
+    <span class="pagenum">11 / 15</span>
   </section>
 
-  <!-- 11 · Personalización -->
+  <!-- 12 · Personalización -->
   <section id="s11" class="slide">
     <a class="live" href="https://aq1784554373641.lightning.force.com/lightning/n/EST_Guest360" target="_blank" rel="noopener"><span class="dot"></span> Demo en vivo · Ofertas por huésped <span class="ext">↗</span></a>
     <p class="eyebrow">Personalización</p>
@@ -631,10 +783,10 @@
     <div class="punchline">El motivo es visible para la recepción y para el huésped. Nada de
     promociones genéricas.</div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">11 / 14</span>
+    <span class="pagenum">12 / 15</span>
   </section>
 
-  <!-- 12 · Arquitectura -->
+  <!-- 13 · Arquitectura -->
   <section id="s12" class="slide">
     <p class="eyebrow">Arquitectura</p>
     <h2>Se conecta a lo que <em>Estelar ya opera</em></h2>
@@ -656,10 +808,10 @@
       hotelesestelar.com, como en esta demo.</p></div>
     </div>
     <img class="slide-mark" src="logo-wordmark-indigo.svg" alt="" />
-    <span class="pagenum">12 / 14</span>
+    <span class="pagenum">13 / 15</span>
   </section>
 
-  <!-- 13 · Economía + por qué es real -->
+  <!-- 14 · Economía + por qué es real -->
   <section id="s13" class="slide dark">
     <p class="eyebrow">El cierre en números</p>
     <h2>La economía del programa, <em>en vivo</em></h2>
@@ -683,10 +835,10 @@
     <p class="foot-note">Cifras modeladas con fines ilustrativos; no son datos de Hoteles Estelar.
     Aquiva trabaja con cadenas como IHG, Four Seasons y Sonesta.</p>
     <img class="slide-mark" src="logo-wordmark-white.svg" alt="" />
-    <span class="pagenum">13 / 14</span>
+    <span class="pagenum">14 / 15</span>
   </section>
 
-  <!-- 14 · Próximos pasos -->
+  <!-- 15 · Próximos pasos -->
   <section id="s14" class="slide dark">
     <p class="eyebrow">Próximos pasos</p>
     <h2>Construyámoslo <em>juntos</em></h2>
@@ -713,7 +865,7 @@
     descubrir, y de ser reconocido en cada hotel.</div>
     <p class="foot-note">Aquiva · The AI-native partner for growth companies · connect@aquiva.com</p>
     <img class="slide-mark" src="logo-wordmark-white.svg" alt="" />
-    <span class="pagenum">14 / 14</span>
+    <span class="pagenum">15 / 15</span>
   </section>
 
 </body>
